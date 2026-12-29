@@ -19,9 +19,12 @@ jobs:
           test -s EISN_current.new
           grep -qE '^[0-9]{4} +[0-9]{1,2} +[0-9]{1,2} ' EISN_current.new
           mv EISN_current.new EISN_current.txt
-      - name: Commit when changed
+      - name: Commit when changed or keepalive
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
-          git add EISN_current.txt
+          if [ "$(date +%d)" = "01" ] && [ "$(date +%H)" = "12" ]; then
+            date -u +"%Y-%m-%dT%H:%M:%SZ" > keepalive.txt
+          fi
+          git add EISN_current.txt keepalive.txt
           git diff --cached --quiet || (git commit -m "EISN update" && git push)
