@@ -7,6 +7,7 @@ permissions:
   contents: write
 jobs:
   mirror:
+    timeout-minutes: 3
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -14,8 +15,8 @@ jobs:
         run: |
           HOST="www.sidc.be"
           PATH_FILE="/SILSO/DATA/EISN/EISN_current.txt"
-          curl -fsSL -A "Mozilla/5.0" --tlsv1.2 --ciphers DEFAULT@SECLEVEL=1 --retry 3 "https://${HOST}${PATH_FILE}" -o EISN_current.new || \
-          curl -fsSL -A "Mozilla/5.0" --retry 3 "http://${HOST}${PATH_FILE}" -o EISN_current.new
+          curl -fsSL -A "Mozilla/5.0" --connect-timeout 10 --max-time 20 --tlsv1.2 --ciphers DEFAULT@SECLEVEL=1 --retry 2 "https://${HOST}${PATH_FILE}" -o EISN_current.new || \
+          curl -fsSL -A "Mozilla/5.0" --connect-timeout 10 --max-time 20 --retry 2 "http://${HOST}${PATH_FILE}" -o EISN_current.new
           test -s EISN_current.new
           grep -qE '^[0-9]{4} +[0-9]{1,2} +[0-9]{1,2} ' EISN_current.new
           mv EISN_current.new EISN_current.txt
