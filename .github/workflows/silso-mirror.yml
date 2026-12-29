@@ -22,7 +22,7 @@ jobs:
       - name: Commit when changed or keepalive
         run: |
           git config user.name "github-actions"
-          git config user.email "actions@github.com"
+          git config user.email "41898282+github-actions[bot]@github.com"
           if [ "$(date +%d)" = "01" ] && [ "$(date +%H)" = "12" ]; then
             date -u +"%Y-%m-%dT%H:%M:%SZ" > keepalive.txt
           fi
