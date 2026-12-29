@@ -12,7 +12,8 @@ jobs:
       - uses: actions/checkout@v5
       - name: Download EISN_current.txt
         run: |
-          curl -fsSL -A "Mozilla/5.0" --tlsv1.2 --ciphers DEFAULT@SECLEVEL=1 --retry 3 "https://sidc.be" -o EISN_current.new
+          curl -fsSL -A "Mozilla/5.0" --tlsv1.2 --ciphers DEFAULT@SECLEVEL=1 --retry 3 "https://sidc.be" -o EISN_current.new || \
+          curl -fsSL -A "Mozilla/5.0" --retry 3 "http://sidc.be" -o EISN_current.new
           test -s EISN_current.new
           grep -qE '^[0-9]{4} +[0-9]{1,2} +[0-9]{1,2} ' EISN_current.new
           mv EISN_current.new EISN_current.txt
