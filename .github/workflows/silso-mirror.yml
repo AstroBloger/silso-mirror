@@ -21,10 +21,11 @@ jobs:
           mv EISN_current.new EISN_current.txt
       - name: Commit when changed or keepalive
         run: |
-          git config user.name "github-actions"
-          git config user.email "41898282+github-actions[bot]@github.com"
+          MAIL_DOMAIN="github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@${MAIL_DOMAIN}"
           if [ "$(date +%d)" = "01" ] && [ "$(date +%H)" = "12" ]; then
             date -u +"%Y-%m-%dT%H:%M:%SZ" > keepalive.txt
           fi
-          git add EISN_current.txt keepalive.txt
+          git add -A
           git diff --cached --quiet || (git commit -m "EISN update" && git push)
