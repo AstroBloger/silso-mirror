@@ -9,16 +9,16 @@ jobs:
   mirror:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Download EISN_current.txt
         run: |
-          curl -fsSL --retry 3 "https://www.sidc.be/SILSO/DATA/EISN/EISN_current.txt" -o EISN_current.new
+          curl -fsSL -A "Mozilla/5.0" --tlsv1.2 --ciphers DEFAULT@SECLEVEL=1 --retry 3 "https://sidc.be" -o EISN_current.new
           test -s EISN_current.new
           grep -qE '^[0-9]{4} +[0-9]{1,2} +[0-9]{1,2} ' EISN_current.new
           mv EISN_current.new EISN_current.txt
       - name: Commit when changed
         run: |
           git config user.name "github-actions"
-          git config user.email "actions@users.noreply.github.com"
+          git config user.email "actions@github.com"
           git add EISN_current.txt
           git diff --cached --quiet || (git commit -m "EISN update" && git push)
